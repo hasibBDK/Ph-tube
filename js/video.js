@@ -39,8 +39,8 @@ const displayCatagories=(catagories) =>{
     })
 
 }
-const loadVideos = ()=>{
-    fetch('https://openapi.programming-hero.com/api/phero-tube/videos')
+const loadVideos = (inputvalue = "")=>{
+    fetch(`https://openapi.programming-hero.com/api/phero-tube/videos?title=${inputvalue}`)
     .then(res=>res.json())
     .then(data=>displayVideos(data.videos))
     .catch(err=>console.log(err))
@@ -136,7 +136,11 @@ const displayVideos = (videos)=>{
 
 
 
-
+document.getElementById('input-value').addEventListener("keyup",(event)=>
+{
+    loadVideos(event.target.value);
+}
+)
 
 
 loadCatagories();
